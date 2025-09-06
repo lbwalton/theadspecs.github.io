@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Ad Creative Spec Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral with Dark Purple Accent -->
+    <!-- Application Structure Plan: The application is designed as a single-page dashboard. The primary navigation consists of buttons for each ad platform (Google, Meta, etc.), acting as a main filter. When a platform is selected, its content is displayed, organized into secondary tabs for each specific ad type (e.g., Image, Video). This two-level, task-oriented structure (Platform -> Ad Type) was chosen to allow users to quickly find precise information without scrolling through irrelevant data, effectively turning a static document into a dynamic and efficient reference tool. A comparative chart is included to provide a quick visual summary of a key data point across all platforms. -->
+    <!-- Visualization & Content Choices: 
+        - Platform Specs (Text): Goal=Inform. Method=Content organized in styled cards, toggled by JS. Interaction=Users click platform and ad-type navigations to filter content. Justification=This provides a clean, structured, and easily scannable interface for detailed specifications. Method=HTML/Tailwind/JS.
+        - Max Video File Size Comparison (Numeric): Goal=Compare. Method=Horizontal Bar Chart. Interaction=Static visualization for at-a-glance comparison. Justification=The chart offers an immediate visual insight into the significant differences in platform file size limits, which is more impactful than text alone. Library=Chart.js (Canvas). -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        .chart-container { position: relative; height: 50vh; max-height: 450px; width: 100%; max-width: 900px; margin: 2rem auto; }
+        .platform-btn.active { background-color: #390094; color: white; }
+        .spec-tab.active { border-color: #390094; color: #390094; background-color: #E5D9F4; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-[#390094] mb-2">Interactive Ad Creative Spec Guide</h1>
+            <p class="text-lg text-gray-600">Your quick reference for digital ad specifications. Select a platform to view its guidelines.</p>
+        </header>
+
+        <nav class="flex flex-wrap justify-center gap-2 mb-8" id="platform-nav">
+            <button data-platform="google" class="platform-btn px-4 py-2 bg-white text-[#390094] rounded-full shadow-sm hover:bg-[#E5D9F4] transition duration-200 active">Google Ads</button>
+            <button data-platform="microsoft" class="platform-btn px-4 py-2 bg-white text-[#390094] rounded-full shadow-sm hover:bg-[#E5D9F4] transition duration-200">Microsoft Ads</button>
+            <button data-platform="tiktok" class="platform-btn px-4 py-2 bg-white text-[#390094] rounded-full shadow-sm hover:bg-[#E5D9F4] transition duration-200">TikTok Ads</button>
+            <button data-platform="meta" class="platform-btn px-4 py-2 bg-white text-[#390094] rounded-full shadow-sm hover:bg-[#E5D9F4] transition duration-200">Meta Ads</button>
+            <button data-platform="linkedin" class="platform-btn px-4 py-2 bg-white text-[#390094] rounded-full shadow-sm hover:bg-[#E5D9F4] transition duration-200">LinkedIn Ads</button>
+            <button data-platform="reddit" class="platform-btn px-4 py-2 bg-white text-[#390094] rounded-full shadow-sm hover:bg-[#E5D9F4] transition duration-200">Reddit Ads</button>
+            <button data-platform="twitter" class="platform-btn px-4 py-2 bg-white text-[#390094] rounded-full shadow-sm hover:bg-[#E5D9F4] transition duration-200">Twitter/X Ads</button>
+        </nav>
+
+        <main id="spec-content">
+            
+            <div id="google-content" class="platform-content">
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="flex flex-wrap -mb-px gap-x-6" data-tab-nav="google">
+                        <button data-tab="google-search" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700 active">Search Ads</button>
+                        <button data-tab="google-display" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Display Ads</button>
+                        <button data-tab="google-video" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Video Ads (YouTube)</button>
+                    </nav>
+                </div>
+                <div id="google-search-tab" class="spec-content-tab">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Search Ads (Text)</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Headlines:</strong> Up to 15 headlines (max 30 characters each).</li>
+                            <li><strong>Descriptions:</strong> Up to 4 descriptions (max 90 characters each).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="google-display-tab" class="spec-content-tab hidden">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Display Ads (Image Banners)</h3>
+                        <ul class="space-y-3 text-gray-700">
+                           <li><strong>Formats:</strong> JPG, PNG, GIF.</li>
+                            <li><strong>File Size:</strong> Typically up to 150 KB.</li>
+                            <li><strong>Common Dimensions:</strong> 300x250, 728x90, 160x600, 320x50, 300x600 pixels.</li>
+                            <li><strong>Responsive Ads:</strong> Recommended 1x landscape (1200x628) and 1x square (1200x1200). Logo: 1200x1200 (1:1).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="google-video-tab" class="spec-content-tab hidden">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Video Ads (YouTube)</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> MP4, MOV (H.264 encoding).</li>
+                            <li><strong>File Size:</strong> Up to 1 GB or more (under 500 MB recommended).</li>
+                            <li><strong>Resolution:</strong> HD (720p or 1080p).</li>
+                            <li><strong>Aspect Ratio:</strong> 16:9 (Horizontal) or 9:16 (Vertical).</li>
+                            <li><strong>Length:</strong> Skippable (< 3 min rec.), Non-skippable (15-20s), Bumper (6s).</li>
+                            <li><strong>Text:</strong> Headline (15-30 chars) & description/CTA.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="microsoft-content" class="platform-content hidden">
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="flex flex-wrap -mb-px gap-x-6" data-tab-nav="microsoft">
+                        <button data-tab="microsoft-search" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700 active">Text Ads</button>
+                        <button data-tab="microsoft-image" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Image/Multimedia Ads</button>
+                        <button data-tab="microsoft-video" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Video Ads</button>
+                    </nav>
+                </div>
+                <div id="microsoft-search-tab" class="spec-content-tab">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Text Ads (Search)</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Expanded Text Ads:</strong> 3 headlines (30 chars each), 2 descriptions (90 chars each).</li>
+                            <li><strong>Responsive Search Ads:</strong> Up to 15 headlines & 4 descriptions.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="microsoft-image-tab" class="spec-content-tab hidden">
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Image/Multimedia Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> JPEG, PNG.</li>
+                            <li><strong>File Size:</strong> Up to 250 KB.</li>
+                            <li><strong>Common Dimensions:</strong> 320x50, 300x250, 300x600, 160x600, 728x90, 970x250.</li>
+                            <li><strong>Audience Ads Ratio:</strong> ~1.91:1 (e.g., 1200x628).</li>
+                            <li><strong>Text:</strong> Short headline (30 chars), long headline (90 chars), description (90 chars), business name (25 chars).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="microsoft-video-tab" class="spec-content-tab hidden">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Video Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> MP4, MOV.</li>
+                            <li><strong>File Size:</strong> Up to 2 GB.</li>
+                            <li><strong>Resolution:</strong> 720p or 1080p.</li>
+                            <li><strong>Aspect Ratio:</strong> 16:9 (most common).</li>
+                            <li><strong>Length:</strong> 15s or 30s common, up to 60s supported.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="tiktok-content" class="platform-content hidden">
+                 <div class="border-b border-gray-200 mb-6">
+                    <nav class="flex flex-wrap -mb-px gap-x-6" data-tab-nav="tiktok">
+                        <button data-tab="tiktok-video" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700 active">In-Feed Video Ads</button>
+                        <button data-tab="tiktok-image" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Image Ads</button>
+                    </nav>
+                </div>
+                <div id="tiktok-video-tab" class="spec-content-tab">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">In-Feed Video Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> MP4, MOV.</li>
+                            <li><strong>File Size:</strong> Under 500 MB.</li>
+                            <li><strong>Resolution:</strong> At least 720x1280.</li>
+                            <li><strong>Aspect Ratio:</strong> 9:16 (Vertical) is ideal. Supports 1:1 and 16:9.</li>
+                            <li><strong>Length:</strong> 5-60 seconds (9-15s recommended).</li>
+                            <li><strong>Text:</strong> Brand Name (40 chars), Description (100 chars).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="tiktok-image-tab" class="spec-content-tab hidden">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Image Ads (News Feed Apps)</h3>
+                         <ul class="space-y-3 text-gray-700">
+                            <li><strong>Note:</strong> Not for the main "For You" feed.</li>
+                            <li><strong>Formats:</strong> JPG, PNG.</li>
+                            <li><strong>File Size:</strong> Under 500 KB advised.</li>
+                            <li><strong>Resolution:</strong> >= 1200x628 pixels (horizontal).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="meta-content" class="platform-content hidden">
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="flex flex-wrap -mb-px gap-x-6" data-tab-nav="meta">
+                        <button data-tab="meta-image" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700 active">Image Feed</button>
+                        <button data-tab="meta-video" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Video Feed</button>
+                        <button data-tab="meta-stories" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Stories & Reels</button>
+                        <button data-tab="meta-carousel" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Carousel</button>
+                    </nav>
+                </div>
+                <div id="meta-image-tab" class="spec-content-tab">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Image Feed Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> JPG, PNG.</li>
+                            <li><strong>File Size:</strong> Max 30 MB.</li>
+                            <li><strong>Resolution:</strong> At least 1080x1080 (square).</li>
+                            <li><strong>Aspect Ratio:</strong> 1:1 (square) or 4:5 (vertical) recommended.</li>
+                             <li><strong>Text Limits:</strong> Primary Text (~125 chars), Headline (~40 chars), Description (~30 chars).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="meta-video-tab" class="spec-content-tab hidden">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Video Feed Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> MP4, MOV.</li>
+                            <li><strong>File Size:</strong> Max 4 GB.</li>
+                            <li><strong>Resolution:</strong> At least 1080x1080.</li>
+                            <li><strong>Aspect Ratio:</strong> 4:5 (vertical) or 1:1 recommended.</li>
+                            <li><strong>Length:</strong> 1s - 240 mins (under 15-30s recommended).</li>
+                            <li><strong>Text Limits:</strong> Primary Text (~125 chars), Headline (~40 chars), Description (~30 chars).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="meta-stories-tab" class="spec-content-tab hidden">
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Stories & Reels Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> MP4, MOV, JPG, PNG.</li>
+                            <li><strong>File Size:</strong> Max 4 GB.</li>
+                            <li><strong>Resolution:</strong> 1080x1920.</li>
+                            <li><strong>Aspect Ratio:</strong> 9:16 (full-screen vertical).</li>
+                            <li><strong>Length:</strong> Stories (max 15s per card), Reels (up to 30s).</li>
+                         </ul>
+                    </div>
+                </div>
+                <div id="meta-carousel-tab" class="spec-content-tab hidden">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Carousel Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Cards:</strong> 2-10 swipeable image/video cards.</li>
+                            <li><strong>Image Resolution:</strong> 1080x1080 (1:1).</li>
+                            <li><strong>Video Specs:</strong> Same as Video Feed Ads.</li>
+                            <li><strong>Text Limits:</strong> Primary Text (~125 chars), Headline (~40 chars), Description (~30 chars).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="linkedin-content" class="platform-content hidden">
+                 <div class="border-b border-gray-200 mb-6">
+                    <nav class="flex flex-wrap -mb-px gap-x-6" data-tab-nav="linkedin">
+                        <button data-tab="linkedin-image" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700 active">Single Image Ads</button>
+                        <button data-tab="linkedin-video" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Video Ads</button>
+                        <button data-tab="linkedin-carousel" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Carousel Ads</button>
+                    </nav>
+                </div>
+                <div id="linkedin-image-tab" class="spec-content-tab">
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Single Image Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> JPG, PNG.</li>
+                            <li><strong>File Size:</strong> Up to 5 MB.</li>
+                            <li><strong>Resolution:</strong> 1200x628 (1.91:1) or 1200x1200 (1:1).</li>
+                            <li><strong>Text:</strong> Intro text (~150 chars visible), Headline (up to 70 chars).</li>
+                        </ul>
+                    </div>
+                </div>
+                 <div id="linkedin-video-tab" class="spec-content-tab hidden">
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Video Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> MP4.</li>
+                            <li><strong>File Size:</strong> 75 KB - 200 MB.</li>
+                            <li><strong>Resolution:</strong> 1080x1080 or 1920x1080.</li>
+                            <li><strong>Aspect Ratio:</strong> Supports 1:1, 16:9, up to 9:16.</li>
+                            <li><strong>Length:</strong> 3 seconds - 30 minutes.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="linkedin-carousel-tab" class="spec-content-tab hidden">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Carousel Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> Images only (JPG, PNG).</li>
+                            <li><strong>Cards:</strong> 2-10 images.</li>
+                            <li><strong>Image Resolution:</strong> 1080x1080 (1:1).</li>
+                            <li><strong>Text:</strong> Card headline (up to 45 chars).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="reddit-content" class="platform-content hidden">
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="flex flex-wrap -mb-px gap-x-6" data-tab-nav="reddit">
+                        <button data-tab="reddit-image" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700 active">Image Ads</button>
+                        <button data-tab="reddit-video" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Video Ads</button>
+                    </nav>
+                </div>
+                <div id="reddit-image-tab" class="spec-content-tab">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Image Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> JPG, PNG, GIF.</li>
+                            <li><strong>File Size:</strong> Max 3 MB.</li>
+                            <li><strong>Aspect Ratios:</strong> 1:1, 4:5, 4:3, or 16:9.</li>
+                            <li><strong>Resolutions:</strong> e.g., 1800x1800, 1080x1350, 1440x1080, 1920x1080.</li>
+                            <li><strong>Text:</strong> Headline (up to 300 characters).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="reddit-video-tab" class="spec-content-tab hidden">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Video Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> MP4, MOV.</li>
+                            <li><strong>File Size:</strong> Up to 1 GB.</li>
+                            <li><strong>Aspect Ratios:</strong> 1:1, 4:5, 4:3, 16:9.</li>
+                            <li><strong>Length:</strong> 5-30s recommended (max 15 mins).</li>
+                            <li><strong>Text:</strong> Headline (up to 300 characters).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="twitter-content" class="platform-content hidden">
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="flex flex-wrap -mb-px gap-x-6" data-tab-nav="twitter">
+                        <button data-tab="twitter-text" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700 active">Promoted Tweet (Text)</button>
+                        <button data-tab="twitter-image" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Image Ads</button>
+                        <button data-tab="twitter-video" class="spec-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:border-gray-300 hover:text-gray-700">Video Ads</button>
+                    </nav>
+                </div>
+                <div id="twitter-text-tab" class="spec-content-tab">
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Promoted Tweet (Text)</h3>
+                        <ul class="space-y-3 text-gray-700">
+                             <li><strong>Text:</strong> 280 characters.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="twitter-image-tab" class="spec-content-tab hidden">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Image Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                             <li><strong>Formats:</strong> JPG, PNG, GIF.</li>
+                            <li><strong>File Size:</strong> ≤5 MB (photos), ≤15 MB (GIFs on desktop).</li>
+                            <li><strong>Resolutions:</strong> 1200x628 or 1200x1200.</li>
+                            <li><strong>Text:</strong> Tweet text (280 chars). Card headline (up to 70 chars).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="twitter-video-tab" class="spec-content-tab hidden">
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-[#390094]">Video Ads</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li><strong>Formats:</strong> MP4, MOV.</li>
+                            <li><strong>File Size:</strong> Max 1 GB (under 30 MB recommended).</li>
+                            <li><strong>Resolution:</strong> At least 720p.</li>
+                            <li><strong>Aspect Ratio:</strong> 9:16 (vertical) recommended. Also supports 16:9 and 1:1.</li>
+                            <li><strong>Length:</strong> Up to 2m 20s (15s or less recommended).</li>
+                            <li><strong>Text:</strong> Tweet text (280 chars).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <section class="mt-12 pt-8 border-t border-gray-200">
+             <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-[#390094] mb-2">Platform Comparison</h2>
+                <p class="text-lg text-gray-600">This chart provides a quick visual comparison of maximum video file sizes across platforms.</p>
+            </div>
+            <div class="bg-white p-4 sm:p-6 rounded-lg shadow-md">
+                <div class="chart-container">
+                    <canvas id="fileSizeChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const platformNav = document.getElementById('platform-nav');
+            const platformContents = document.querySelectorAll('.platform-content');
+            
+            const tabNavs = document.querySelectorAll('[data-tab-nav]');
+
+            function showPlatform(platform) {
+                platformContents.forEach(content => {
+                    content.classList.toggle('hidden', content.id !== `${platform}-content`);
+                });
+
+                platformNav.querySelectorAll('.platform-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.platform === platform);
+                });
+            }
+
+            function showTab(platform, tab) {
+                const tabContents = document.querySelectorAll(`#${platform}-content .spec-content-tab`);
+                tabContents.forEach(content => {
+                    content.classList.toggle('hidden', content.id !== `${tab}-tab`);
+                });
+
+                const tabButtons = document.querySelectorAll(`[data-tab-nav="${platform}"] .spec-tab`);
+                tabButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.tab === tab);
+                });
+            }
+
+            platformNav.addEventListener('click', (e) => {
+                if (e.target.matches('.platform-btn')) {
+                    showPlatform(e.target.dataset.platform);
+                }
+            });
+
+            tabNavs.forEach(nav => {
+                nav.addEventListener('click', (e) => {
+                    if (e.target.matches('.spec-tab')) {
+                        const platform = e.currentTarget.dataset.tabNav;
+                        const tab = e.target.dataset.tab;
+                        showTab(platform, tab);
+                    }
+                });
+            });
+
+            const ctx = document.getElementById('fileSizeChart').getContext('2d');
+            const fileSizeChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Meta', 'Microsoft', 'Google', 'Reddit', 'Twitter/X', 'TikTok', 'LinkedIn'],
+                    datasets: [{
+                        label: 'Max Video File Size (GB)',
+                        data: [4, 2, 1, 1, 1, 0.5, 0.2],
+                        backgroundColor: [
+                            '#390094', '#5A00BD', '#7B26E5', '#9C4CFF', '#B471FF', '#CC96FF', '#E4BBFF'
+                        ],
+                        borderColor: '#2C0070',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw} GB`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Gigabytes (GB)'
+                            }
+                        },
+                        y: {
+                           ticks: {
+                                autoSkip: false
+                           }
+                        }
+                    }
+                }
+            });
+            
+            showPlatform('google');
+        });
+    </script>
+</body>
+</html>
